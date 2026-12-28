@@ -1,0 +1,14 @@
+name: CI
+on: [push, pull_request]      # quand le lancer
+
+permissions:
+  contents: read              # lecture seule sur le dépôt
+
+jobs:
+  test:
+    runs-on: ubuntu-latest    # le runner
+    steps:
+      - uses: actions/checkout@v5   # récupère ton code
+      - run: pipx install uv
+      - run: uv sync --locked       # versions exactes de uv.lock
+      - run: uv run pytest          # la gate
