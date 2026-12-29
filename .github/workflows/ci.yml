@@ -12,3 +12,10 @@ jobs:
       - run: pipx install uv
       - run: uv sync --locked       # versions exactes de uv.lock
       - run: uv run pytest          # la gate
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      -run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git --redact -v /repo
