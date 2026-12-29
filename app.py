@@ -5,3 +5,6 @@ app = Flask(__name__)
 @app.get("/health")
 def health():
     return {"status": "ok"}
+@app.get("/version")
+def version():
+    return {"version": "0.2.0"}
